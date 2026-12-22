@@ -14,6 +14,8 @@
             publish_left_right: true
 
         depth:
+            # The faster NEURAL_LIGHT looks through a drinking glass, this mode measures the glass itself.
+            depth_mode: 'NEURAL_PLUS'
             # RoboKudo accepts only 32 bit float depth in meters.
             openni_depth_mode: false
 
