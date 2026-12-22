@@ -3,9 +3,11 @@
 /**:
     ros__parameters:
         general:
-            # RoboKudo segments a frame of this size in about 0.1 s, a HD1080 one in about 0.5 s.
             grab_resolution: 'HD720'
-            pub_resolution: 'NATIVE'
+            # RoboKudo groups points by distance, which gets out of hand at the full resolution: a view with a large wall
+            # took 9.7 GB of memory and 9 s, against 1.2 GB and 0.6 s at half the resolution.
+            pub_resolution: 'CUSTOM'
+            pub_downscale_factor: 2.0
 
         video:
             # RoboKudo reads the left image, which the wrapper does not publish by default.
