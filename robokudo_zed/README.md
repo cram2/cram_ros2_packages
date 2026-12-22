@@ -1,6 +1,6 @@
 # robokudo_zed
 
-Starts a [ZED Mini](https://www.stereolabs.com/) stereo camera so that RoboKudo's `zed` camera preset can read it, and
+Starts a [ZED](https://www.stereolabs.com/) stereo camera, tested with a ZED Mini and a ZED 2i, so that RoboKudo's `zed` camera preset can read it, and
 runs RoboKudo's tabletop segmentation on it. The camera driver itself is Stereolabs' `zed_wrapper`.
 
 ## Install
@@ -35,12 +35,13 @@ With the CRAM virtual environment active:
 
 ```bash
 ros2 launch robokudo_zed stereo_tabletop.launch.py    # camera and RoboKudo
-ros2 launch robokudo_zed zed_mini.launch.py           # camera only
+ros2 launch robokudo_zed zed.launch.py                # camera only
 ```
 
+`camera_model:=zed2i` starts a ZED 2i instead of a ZED Mini (`zedm`).
 `analysis_engine:=<name>` runs another RoboKudo analysis engine on the camera.
 
 ## Troubleshooting
 
-`lsusb -d 2b03:` has to list two devices, `2b03:f681` (motion sensor) and `2b03:f682` (video). If the video one is
+`lsusb -d 2b03:` has to list two devices, a motion sensor and a camera, `2b03:f681` and `2b03:f682` for a ZED Mini. If the camera is
 missing, use a USB 3 port, and turn the USB-C plug at the camera around: it only works one way.

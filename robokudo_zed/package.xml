@@ -3,7 +3,7 @@
 <package format="3">
   <name>robokudo_zed</name>
   <version>0.1.0</version>
-  <description>Starts a ZED Mini stereo camera with the settings RoboKudo's ZED camera preset expects.</description>
+  <description>Starts a ZED stereo camera with the settings RoboKudo's ZED camera preset expects.</description>
   <maintainer email="lkscwly@gmail.com">Liam Cowley</maintainer>
   <license>LGPLv3</license>
 

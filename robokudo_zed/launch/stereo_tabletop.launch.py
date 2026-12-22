@@ -1,5 +1,5 @@
 """
-Start a ZED Mini and RoboKudo segmenting the objects on the table in front of it.
+Start a ZED camera and RoboKudo segmenting the objects on the table in front of it.
 """
 
 from launch import LaunchDescription
@@ -25,7 +25,7 @@ def generate_launch_description() -> LaunchDescription:
             ),
             IncludeLaunchDescription(
                 PathJoinSubstitution(
-                    [FindPackageShare("robokudo_zed"), "launch", "zed_mini.launch.py"]
+                    [FindPackageShare("robokudo_zed"), "launch", "zed.launch.py"]
                 )
             ),
             # Not a launch_ros Node: it appends --ros-args, which RoboKudo rejects.
