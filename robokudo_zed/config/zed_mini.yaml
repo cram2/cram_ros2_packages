@@ -1,0 +1,20 @@
+# Overrides of zed_wrapper's config/common_stereo.yaml and config/zedm.yaml.
+---
+/**:
+    ros__parameters:
+        general:
+            # RoboKudo segments a frame of this size in about 0.1 s, a HD1080 one in about 0.5 s.
+            grab_resolution: 'HD720'
+            pub_resolution: 'NATIVE'
+
+        video:
+            # RoboKudo reads the left image, which the wrapper does not publish by default.
+            publish_left_right: true
+
+        depth:
+            # RoboKudo accepts only 32 bit float depth in meters.
+            openni_depth_mode: false
+
+        pos_tracking:
+            # Segmentation works in the camera frame, so the camera does not need to track its own motion.
+            pos_tracking_enabled: false
