@@ -1,0 +1,24 @@
+# Overrides of zed_wrapper's config/common_stereo.yaml and config/zedm.yaml.
+---
+/**:
+    ros__parameters:
+        general:
+            grab_resolution: 'HD720'
+            # RoboKudo groups points by distance, which gets out of hand at the full resolution: a view with a large wall
+            # took 9.7 GB of memory and 9 s, against 1.2 GB and 0.6 s at half the resolution.
+            pub_resolution: 'CUSTOM'
+            pub_downscale_factor: 2.0
+
+        video:
+            # RoboKudo reads the left image, which the wrapper does not publish by default.
+            publish_left_right: true
+
+        depth:
+            # The faster NEURAL_LIGHT looks through a drinking glass, this mode measures the glass itself.
+            depth_mode: 'NEURAL_PLUS'
+            # RoboKudo accepts only 32 bit float depth in meters.
+            openni_depth_mode: false
+
+        pos_tracking:
+            # Segmentation works in the camera frame, so the camera does not need to track its own motion.
+            pos_tracking_enabled: false
